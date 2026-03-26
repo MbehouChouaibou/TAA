@@ -1,8 +1,4 @@
-export type Workspace = {
-  slug: "client" | "agent" | "administrateur" | "chauffeur";
-  actor: string;
-  description: string;
-};
+import type { Workspace } from "@/types/workspace";
 
 export const workspaces: Workspace[] = [
   {

@@ -1,10 +1,5 @@
 import { cn } from "@/lib/utils";
-
-type SidebarLayoutProps = {
-  sidebar: React.ReactNode;
-  children: React.ReactNode;
-  className?: string;
-};
+import type { SidebarLayoutProps } from "@/types/layout";
 
 export function SidebarLayout({
   sidebar,
@@ -18,7 +13,7 @@ export function SidebarLayout({
         className
       )}
     >
-      <div className="mx-auto grid w-full max-w-6xl gap-6 px-6 py-10 lg:grid-cols-[280px_1fr]">
+      <div className="grid w-full gap-6 py-10 lg:grid-cols-[280px_1fr]">
         <aside className="space-y-4">{sidebar}</aside>
         <section className="space-y-6">{children}</section>
       </div>

@@ -9,12 +9,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button-variants";
-import { getWorkspace, type Workspace } from "@/lib/workspaces";
+import { getWorkspace } from "@/lib/workspaces";
 import { SidebarLayout } from "@/layout/SidebarLayout";
-
-type WorkspacePageProps = {
-  slug: Workspace["slug"];
-};
+import { WorkspaceNavbar } from "@/components/workspaces/WorkspaceNavbar";
+import type { WorkspacePageProps } from "@/types/workspace";
 
 export default function WorkspacePage({ slug }: WorkspacePageProps) {
   const entry = getWorkspace(slug);
@@ -52,6 +50,7 @@ export default function WorkspacePage({ slug }: WorkspacePageProps) {
 
   return (
     <SidebarLayout sidebar={sidebar}>
+      <WorkspaceNavbar />
       <Card>
         <CardHeader>
           <CardTitle>Tableau de bord</CardTitle>

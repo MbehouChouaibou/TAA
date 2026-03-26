@@ -1,16 +1,10 @@
-import * as React from "react";
 import { cn } from "@/lib/utils";
+import type { BadgeProps, BadgeVariant } from "@/types/ui/badge";
 
-const variantStyles = {
+const variantStyles: Record<BadgeVariant, string> = {
   default: "bg-primary text-primary-foreground hover:bg-primary/80",
   secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
   outline: "border border-border text-foreground",
-} as const;
-
-export type BadgeVariant = keyof typeof variantStyles;
-
-export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
-  variant?: BadgeVariant;
 };
 
 export function Badge({

@@ -1,13 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-
-type PageLayoutProps = {
-  children: React.ReactNode;
-  title?: string;
-  description?: string;
-  eyebrow?: string;
-  className?: string;
-};
+import type { PageLayoutProps } from "@/types/layout";
 
 export function PageLayout({
   children,
@@ -18,7 +11,7 @@ export function PageLayout({
 }: PageLayoutProps) {
   return (
     <main className={cn("min-h-screen bg-gradient-to-b from-background via-background to-muted/30", className)}>
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-12">
+      <div className="flex w-full flex-col gap-8 py-12">
         {(title || description || eyebrow) && (
           <header className="space-y-3">
             {eyebrow ? (
