@@ -42,14 +42,13 @@ const engagements = [
   { 
     icon: Heart, 
     title: "Service personnalisé", 
-    desc: "À l'écoute de vos besoins",
+    desc: "À l’écoute de vos besoins",
     color: "from-red-500/20 to-red-600/10",
     iconColor: "text-red-600"
   },
 ];
 
 export function EngagementsSection() {
-  const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
 
   return (
     <section className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/20">
@@ -63,12 +62,7 @@ export function EngagementsSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {engagements.map((item, index) => (
-            <div
-              key={index}
-              className="group relative"
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
+            <div key={index} className="group relative">
               {/* Animated Background Gradient */}
               <div 
                 className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
@@ -123,7 +117,7 @@ export function EngagementsSection() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-bold text-primary">15+</div>
-              <p className="text-sm text-muted-foreground mt-1">Années d'expérience</p>
+              <p className="text-sm text-muted-foreground mt-1">Années d’expérience</p>
             </div>
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-bold text-primary">500+</div>

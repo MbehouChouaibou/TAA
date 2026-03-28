@@ -57,7 +57,7 @@ export default async function AuthActionPage({
         <CardHeader>
           <CardTitle>{content.title}</CardTitle>
           <CardDescription>
-            Cette page est un parcours dynamique base sur le segment d'URL.
+            Cette page est un parcours dynamique basé sur le segment d&rsquo;URL.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -132,10 +132,10 @@ export default async function AuthActionPage({
           href="/auth/login"
           className={buttonVariants({ variant: "outline" })}
         >
-          Retour a la connexion
+          Retour à la connexion
         </Link>
         <Link href="/" className={buttonVariants({ variant: "ghost" })}>
-          Retour a l'accueil
+          Retour à l&apos;accueil
         </Link>
       </div>
     </PageLayout>

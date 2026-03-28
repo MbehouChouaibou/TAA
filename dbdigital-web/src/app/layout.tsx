@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+
 import { ReduxProvider } from "@/context/redux/ReduxProvider";
 import { LoadingBarProvider } from "@/context/loading/LoadingBarContext";
+import { LoadingBar } from "@/context/loading/LoadingBar";
+import { Toaster } from "@/components/ui/sonner";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -32,7 +36,14 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <LoadingBarProvider>
-          <ReduxProvider>{children}</ReduxProvider>
+          {/* 🔥 GLOBAL PROGRESS BAR */}
+          <LoadingBar />
+
+          <ReduxProvider>
+            {children}
+          </ReduxProvider>
+
+          <Toaster  position="top-center"/>
         </LoadingBarProvider>
       </body>
     </html>

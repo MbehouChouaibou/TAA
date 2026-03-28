@@ -3,7 +3,8 @@ package njikammbehou.test.dbdigital.service.impl;
 import njikammbehou.test.dbdigital.dto.*;
 import njikammbehou.test.dbdigital.model.User;
 import njikammbehou.test.dbdigital.repository.UserRepository;
-import njikammbehou.test.dbdigital.security.JwtProvider;
+import njikammbehou.test.dbdigital.security.TokenPair;
+import njikammbehou.test.dbdigital.security.TokenService;
 import njikammbehou.test.dbdigital.service.AuthService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -26,7 +27,7 @@ public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final JwtProvider jwtProvider;
+    private final TokenService tokenService;
     private final AuthenticationManager authenticationManager;
 
     private final Map<String, ResetInfo> resetTokens = new ConcurrentHashMap<>();
@@ -42,11 +43,11 @@ public class AuthServiceImpl implements AuthService {
 
     public AuthServiceImpl(UserRepository userRepository,
                            PasswordEncoder passwordEncoder,
-                           JwtProvider jwtProvider,
+                           TokenService tokenService,
                            AuthenticationManager authenticationManager) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
-        this.jwtProvider = jwtProvider;
+        this.tokenService = tokenService;
         this.authenticationManager = authenticationManager;
     }
 
@@ -87,9 +88,8 @@ public class AuthServiceImpl implements AuthService {
                 .enabled(true)
                 .build();
         userRepository.save(user);
-        String access = jwtProvider.generateAccessToken(user.getEmail());
-        String refresh = jwtProvider.generateRefreshToken(user.getEmail());
-        return new AuthResponse(access, refresh, user.getEmail(), user.getRoles());
+        TokenPair pair = tokenService.createTokenPair(user.getEmail(), user.getRoles());
+        return new AuthResponse(pair.accessToken(), pair.refreshToken(), user.getEmail(), user.getRoles());
     }
 
     private boolean isValidPassword(String pw) {
@@ -130,26 +130,21 @@ public class AuthServiceImpl implements AuthService {
         failedLoginAttempts.remove(email);
         lockedUntil.remove(email);
         User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
-        String access = jwtProvider.generateAccessToken(user.getEmail());
-        String refresh = jwtProvider.generateRefreshToken(user.getEmail());
-        return new AuthResponse(access, refresh, user.getEmail(), user.getRoles());
+        TokenPair pair = tokenService.createTokenPair(user.getEmail(), user.getRoles());
+        return new AuthResponse(pair.accessToken(), pair.refreshToken(), user.getEmail(), user.getRoles());
     }
 
     @Override
     public AuthResponse refresh(String refreshToken) {
-        if (!jwtProvider.validateToken(refreshToken)) {
-            throw new RuntimeException("Invalid refresh token");
-        }
-        String email = jwtProvider.getSubject(refreshToken);
+        TokenPair pair = tokenService.rotateRefreshToken(refreshToken);
+        String email = tokenService.getSubject(pair.accessToken());
         User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
-        String access = jwtProvider.generateAccessToken(email);
-        String newRefresh = jwtProvider.generateRefreshToken(email);
-        return new AuthResponse(access, newRefresh, user.getEmail(), user.getRoles());
+        return new AuthResponse(pair.accessToken(), pair.refreshToken(), user.getEmail(), user.getRoles());
     }
 
     @Override
     public void logout(String token) {
-        // no-op for stateless JWT
+        tokenService.revokeByAccessToken(token);
     }
 
     @Override
@@ -179,6 +174,12 @@ public class AuthServiceImpl implements AuthService {
     public void deleteUser(Long id) {
         if (!userRepository.existsById(id)) throw new RuntimeException("User not found");
         userRepository.deleteById(id);
+    }
+
+    @Override
+    public UserResponse getCurrentUser(String email) {
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
+        return new UserResponse(user.getId(), user.getEmail(), user.getRoles(), user.isEnabled());
     }
 
     @Override

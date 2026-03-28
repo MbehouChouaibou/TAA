@@ -9,7 +9,10 @@ export const LoadingBar = ({ className }: LoadingBarProps) => {
 
   return (
     <div
-      className={cn("relative h-1 w-full overflow-hidden", className)}
+      className={cn(
+        "fixed top-0 left-0 w-full h-1 z-50 pointer-events-none",
+        className
+      )}
       aria-hidden={!isActive}
     >
       <div
@@ -18,10 +21,13 @@ export const LoadingBar = ({ className }: LoadingBarProps) => {
         aria-valuemax={100}
         aria-valuenow={isActive ? Math.round(progress) : 0}
         className={cn(
-          "h-full bg-gradient-to-r from-primary via-sky-400 to-primary transition-all duration-300 ease-out",
+          "h-full transition-all duration-300 ease-out",
+          "bg-linear-to-r from-primary via-sky-400 to-primary",
           isActive ? "opacity-100" : "opacity-0"
         )}
-        style={{ width: `${progress}%` }}
+        style={{
+          width: `${progress}%`,
+        }}
       />
     </div>
   );

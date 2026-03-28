@@ -48,8 +48,6 @@ const fleet = [
 ];
 
 export function FleetSection() {
-  const [selectedBus, setSelectedBus] = React.useState<number | null>(null);
-
   return (
     <section className="py-16 md:py-24 bg-gradient-to-b from-muted/30 to-background">
       <div className="container mx-auto px-4 md:px-6">
@@ -62,12 +60,7 @@ export function FleetSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {fleet.map((bus, index) => (
-            <div
-              key={index}
-              className="group relative"
-              onMouseEnter={() => setSelectedBus(index)}
-              onMouseLeave={() => setSelectedBus(null)}
-            >
+            <div key={index} className="group relative">
               {/* Card Container */}
               <div className="relative bg-background rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
                 

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const testimonials = [
   {
     name: "M. Dupont",
-    role: "Directeur d'école primaire",
+    role: "Directeur d’école primaire",
     content: "Nous faisons appel à Generale Voyage depuis 5 ans pour tous nos voyages scolaires. Ponctualité, sécurité et gentillesse des conducteurs : nous ne changeons pas !",
     rating: 5,
     date: "Mars 2024",
@@ -107,7 +107,7 @@ export function TestimonialsSection() {
 
                   {/* Testimonial Content */}
                   <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl italic">
-                    "{testimonials[currentIndex].content}"
+                    &ldquo;{testimonials[currentIndex].content}&rdquo;
                   </p>
 
                   {/* Author Info */}
@@ -183,7 +183,7 @@ export function TestimonialsSection() {
           </div>
           <div className="text-center p-6 rounded-2xl bg-primary/5 hover:bg-primary/10 transition-all group">
             <div className="text-3xl font-bold text-primary mb-2">15+</div>
-            <p className="text-sm font-medium">années d'excellence</p>
+            <p className="text-sm font-medium">années d’excellence</p>
             <p className="text-xs text-muted-foreground mt-1">Au service des voyageurs</p>
           </div>
           <div className="text-center p-6 rounded-2xl bg-primary/5 hover:bg-primary/10 transition-all group">

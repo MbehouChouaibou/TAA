@@ -10,11 +10,66 @@ import {
   type ReusableField,
 } from "@/components/shared/ReusableForm";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useState } from "react";
-import { workspaces } from "@/lib/workspaces";
+import { type FormEvent, useEffect, useState } from "react";
+import { api } from "@/lib/api/bff";
+import type { AuthRole } from "@/types/auth";
 import { useLogin } from "@/hooks/useLogin";
 
-const defaultRole = workspaces[0]?.slug ?? "client";
+const loginFields: ReusableField[] = [
+  {
+    name: "email",
+    label: "Adresse email",
+    type: "input",
+    inputType: "email",
+    placeholder: "vous@entreprise.com",
+    required: true,
+    labelClassName: "text-slate-700",
+    controlClassName:
+      "bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary",
+  },
+  {
+    name: "password",
+    label: "Mot de passe",
+    type: "input",
+    inputType: "password",
+    placeholder: "••••••••",
+    required: true,
+    labelClassName: "text-slate-700",
+    controlClassName:
+      "bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary",
+  },
+];
+
+const ROLE_REDIRECT: Record<AuthRole, string> = {
+  ADMINISTRATEUR: "/administrateur",
+  AGENT: "/agent",
+  CLIENT: "/client",
+  CHAUFFEUR: "/chauffeur",
+};
+
+const isAuthRole = (value: unknown): value is AuthRole =>
+  typeof value === "string" && value in ROLE_REDIRECT;
+
+const readRolesCookie = (): AuthRole[] => {
+  if (typeof document === "undefined") return [];
+
+  const match = document.cookie
+    .split("; ")
+    .find((cookie) => cookie.startsWith("user_roles="));
+  if (!match) return [];
+
+  const raw = match.slice("user_roles=".length);
+  try {
+    const parsed = JSON.parse(decodeURIComponent(raw));
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(isAuthRole);
+  } catch {
+    return [];
+  }
+};
+
+const getRoleRedirect = (roles: AuthRole[]) =>
+  roles.map((role) => ROLE_REDIRECT[role]).find(Boolean) ?? null;
 
 export default function LoginPage() {
   const router = useRouter();
@@ -22,30 +77,31 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const loginFields: ReusableField[] = [
-    {
-      name: "email",
-      label: "Adresse email",
-      type: "input",
-      inputType: "email",
-      placeholder: "vous@entreprise.com",
-      required: true,
-      labelClassName: "text-slate-700",
-      controlClassName:
-        "bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary",
-    },
-    {
-      name: "password",
-      label: "Mot de passe",
-      type: "input",
-      inputType: "password",
-      placeholder: "••••••••",
-      required: true,
-      labelClassName: "text-slate-700",
-      controlClassName:
-        "bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary",
-    },
-  ];
+  useEffect(() => {
+    let active = true;
+
+    const resumeSession = async () => {
+      try {
+        const response = await api.get<{ success: boolean }>(
+          "/actions/auth/refresh"
+        );
+
+        if (!active || !response.data.success) return;
+
+        const redirectTo = getRoleRedirect(readRolesCookie());
+        if (redirectTo) {
+          router.replace(redirectTo);
+        }
+      } catch {
+        // Silent failure; keep user on login
+      }
+    };
+
+    resumeSession();
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   async function handleSubmit(
     event: FormEvent<HTMLFormElement>,
@@ -61,10 +117,8 @@ export default function LoginPage() {
         typeof values.password === "string" ? values.password : "";
       const res = await loginUser(email, password);
 
-      if (res?.success) {
-        router.push(`/${defaultRole}`);
-      } else {
-        setError(res?.error || "Erreur inconnue lors de la connexion");
+      if (!res.success) {
+        setError(res.error || "Erreur inconnue lors de la connexion");
       }
     } catch (err) {
       const message =
@@ -83,7 +137,7 @@ export default function LoginPage() {
           className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-primary transition-colors mb-8"
         >
           <ArrowLeft className="h-4 w-4" />
-          Retour à l'accueil
+          Retour à l&apos;accueil
         </Link>
 
         <div className="flex items-center justify-center min-h-[calc(100vh-100px)]">

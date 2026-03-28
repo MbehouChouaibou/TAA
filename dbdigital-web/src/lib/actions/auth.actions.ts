@@ -1,26 +1,32 @@
-// /lib/actions/auth.actions.ts
+// src/lib/actions/auth.actions.ts
+import type { LoginCredentials, LoginResponse } from "@/types/auth";
+import { api } from "@/lib/api/bff";
 
-import { authAction } from "@/actions/authAction";
+export async function login(data: LoginCredentials): Promise<LoginResponse> {
+  try {
+    const response = await api.post<LoginResponse>("/actions/auth/login", data);
+    return response.data;
+  } catch (error: unknown) {
+    if (error instanceof Error) throw error;
+    throw new Error("Login failed");
+  }
+}
 
-export function login(data: { email: string; password: string }) {
-  return authAction("/auth/login", {
-    method: "POST",
-    body: JSON.stringify(data),
-  });
+export async function logout() {
+  try {
+    await api.post("/actions/auth/Logout");
+  } catch (error: unknown) {
+    if (error instanceof Error) throw error;
+    throw new Error("Logout failed");
+  }
 }
 
 export async function refreshToken() {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/refresh`,
-    {
-      method: "POST",
-      credentials: "include",
-    }
-  );
-
-  if (!res.ok) {
+  try {
+    const response = await api.get("/actions/auth/refresh");
+    return response.data;
+  } catch (error: unknown) {
+    if (error instanceof Error) throw error;
     throw new Error("Session expired");
   }
-
-  return res.json();
 }

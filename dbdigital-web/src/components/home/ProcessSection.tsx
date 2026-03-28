@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { FileText, PenTool, CheckCircle, Bus, ChevronRight, Calendar, Users, CreditCard } from "lucide-react";
+import { FileText, PenTool, CheckCircle, Bus, ChevronRight, Calendar } from "lucide-react";
 
 const steps = [
   { 
@@ -23,7 +23,7 @@ const steps = [
   { 
     step: "3", 
     title: "Validation", 
-    desc: "Vous validez, nous réservons l'ensemble des prestations",
+    desc: "Vous validez, nous réservons l’ensemble des prestations",
     icon: CheckCircle,
     color: "from-green-500 to-emerald-500",
     details: ["Contrat sécurisé", "Acompte 30%", "Confirmation immédiate"]
@@ -34,7 +34,7 @@ const steps = [
     desc: "Profitez du voyage en toute tranquillité avec notre suivi",
     icon: Bus,
     color: "from-orange-500 to-red-500",
-    details: ["Chauffeur à l'heure", "Assistance 24/7", "Satisfaction garantie"]
+    details: ["Chauffeur à l’heure", "Assistance 24/7", "Satisfaction garantie"]
   },
 ];
 
@@ -45,7 +45,7 @@ export function ProcessSection() {
     <section className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/20">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Organisation d'un Voyage</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Organisation d&rsquo;un Voyage</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             En 4 étapes simples, nous vous accompagnons pour créer le voyage parfait
           </p>

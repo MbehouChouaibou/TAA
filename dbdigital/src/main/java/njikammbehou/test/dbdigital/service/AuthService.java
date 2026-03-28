@@ -19,6 +19,8 @@ public interface AuthService {
     List<UserResponse> getAllUsers();
     void deleteUser(Long id);
 
+    UserResponse getCurrentUser(String email);
+
     // password reset flow
     String forgotPassword(String email);
     void resetPassword(String token, String newPassword);

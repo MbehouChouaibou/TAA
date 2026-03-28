@@ -1,5 +1,5 @@
-import WorkspacePage from "@/components/workspaces/WorkspacePage";
+import { redirect } from "next/navigation";
 
-export default function AdministrateurWorkspace() {
-  return <WorkspacePage slug="administrateur" />;
+export default function AdministrateurIndexPage() {
+  redirect("/administrateur/overview");
 }
