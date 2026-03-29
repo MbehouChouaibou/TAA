@@ -10,7 +10,7 @@ export function PageLayout({
   className,
 }: PageLayoutProps) {
   return (
-    <main className={cn("min-h-screen bg-gradient-to-b from-background via-background to-muted/30", className)}>
+    <main className={cn("min-h-screen bg-linear-to-b from-background via-background to-muted/30", className)}>
       <div className="flex w-full flex-col gap-8 py-12">
         {(title || description || eyebrow) && (
           <header className="space-y-3">

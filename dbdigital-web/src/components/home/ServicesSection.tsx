@@ -105,7 +105,7 @@ export function ServicesSection() {
                   <div className="h-full">
                     <div className="group relative overflow-hidden rounded-2xl bg-background shadow-lg hover:shadow-xl transition-all duration-300 h-full flex flex-col">
                       {/* Fixed Height Image Container */}
-                      <div className="relative h-72 w-full overflow-hidden flex-shrink-0">
+                      <div className="relative h-72 w-full overflow-hidden shrink-0">
                         <Image
                           src={service.image}
                           alt={service.title}
@@ -113,7 +113,7 @@ export function ServicesSection() {
                           className="object-cover transition-transform duration-500 group-hover:scale-110"
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent" />
                         
                         {/* Icon on Image */}
                         <div className="absolute top-4 left-4">
@@ -124,7 +124,7 @@ export function ServicesSection() {
                       </div>
 
                       {/* Flexible Content Container */}
-                      <div className="p-6 flex-grow flex flex-col">
+                      <div className="p-6 grow flex flex-col">
                         <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
                           {service.title}
                         </h3>
@@ -134,7 +134,7 @@ export function ServicesSection() {
                         <ul className="space-y-2 mt-auto">
                           {service.features.map((feature, idx) => (
                             <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
-                              <ChevronRight className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                              <ChevronRight className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                               <span className="line-clamp-1">{feature}</span>
                             </li>
                           ))}

@@ -137,7 +137,7 @@ export const HomeNavbar = (): JSX.Element => {
           </div>
 
           {/* Centered Logo */}
-          <div className="flex-shrink-0">
+          <div className="shrink-0">
             <div className="flex flex-col items-center gap-1">
               <div className="flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-xl bg-white/95 p-1 shadow-lg">
                 <Image

@@ -16,7 +16,7 @@ export type ReusableFormProps = Omit<FormBuilderProps, "onSubmit"> & {
 export const ReusableForm = ({
   onSubmit,
   ...props
-}: ReusableFormProps) => {
+  }: ReusableFormProps) => {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     if (!onSubmit) {
       return;

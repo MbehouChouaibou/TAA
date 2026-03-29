@@ -7,7 +7,7 @@ import { CreditCard, Map } from "lucide-react";
 
 export function HeroSection() {
   return (
-    <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden min-h-[600px] md:min-h-[700px] flex items-center">
+    <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden min-h-150 md:min-h-175 flex items-center">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -18,7 +18,7 @@ export function HeroSection() {
           priority
         />
         {/* Dark overlay for better text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/50 to-black/30" />
       </div>
 
       {/* Content */}

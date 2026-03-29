@@ -46,9 +46,9 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative bg-gradient-to-b from-background to-muted/50 border-t border-border">
+    <footer className="relative bg-linear-to-b from-background to-muted/50 border-t border-border">
       {/* Decorative Top Border */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/20 via-primary to-primary/20" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-primary/20 via-primary to-primary/20" />
       
       <div className="container mx-auto px-4 md:px-6 pt-16 pb-8">
         {/* Main Footer Content */}
@@ -144,23 +144,23 @@ export function Footer() {
             </h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-sm text-muted-foreground">
-                <MapPin className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                <MapPin className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                 <span>123 Avenue des Voyages, 75001 Paris, France</span>
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
-                <Phone className="h-4 w-4 text-primary flex-shrink-0" />
+                <Phone className="h-4 w-4 text-primary shrink-0" />
                 <a href="tel:+33123456789" className="hover:text-primary transition-colors">
                   +33 1 23 45 67 89
                 </a>
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
-                <Mail className="h-4 w-4 text-primary flex-shrink-0" />
+                <Mail className="h-4 w-4 text-primary shrink-0" />
                 <a href="mailto:contact@generalvoyage.fr" className="hover:text-primary transition-colors">
                   contact@generalvoyage.fr
                 </a>
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
-                <Clock className="h-4 w-4 text-primary flex-shrink-0" />
+                <Clock className="h-4 w-4 text-primary shrink-0" />
                 <span>Lun-Ven: 9h00 - 19h00 | Sam: 10h00 - 17h00</span>
               </li>
             </ul>
@@ -200,7 +200,7 @@ export function Footer() {
                 className="flex-1 md:w-64 px-4 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <button className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-all whitespace-nowrap">
-                S&apos;abonner
+                S'abonner
               </button>
             </form>
           </div>

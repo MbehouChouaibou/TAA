@@ -9,7 +9,7 @@ import { Footer } from "@/components/home/CTASection";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-background via-background to-muted/30">
+    <main className="min-h-screen bg-linear-to-b from-background via-background to-muted/30">
       <HomeNavbar />
       <div id="accueil">
         <HeroSection />

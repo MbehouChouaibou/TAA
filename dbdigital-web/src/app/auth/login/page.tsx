@@ -5,71 +5,14 @@ import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldLabel } from "@/components/ui/field";
-import {
-  ReusableForm,
-  type ReusableField,
-} from "@/components/shared/ReusableForm";
+import { ReusableForm, ReusableField } from "@/components/shared/ReusableForm";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useEffect, useState } from "react";
-import { api } from "@/lib/api/bff";
-import type { AuthRole } from "@/types/auth";
+import { type FormEvent } from "react";
+import { workspaces } from "@/lib/workspaces";
 import { useLogin } from "@/hooks/useLogin";
+import { useState } from "react";
 
-const loginFields: ReusableField[] = [
-  {
-    name: "email",
-    label: "Adresse email",
-    type: "input",
-    inputType: "email",
-    placeholder: "vous@entreprise.com",
-    required: true,
-    labelClassName: "text-slate-700",
-    controlClassName:
-      "bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary",
-  },
-  {
-    name: "password",
-    label: "Mot de passe",
-    type: "input",
-    inputType: "password",
-    placeholder: "••••••••",
-    required: true,
-    labelClassName: "text-slate-700",
-    controlClassName:
-      "bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary",
-  },
-];
-
-const ROLE_REDIRECT: Record<AuthRole, string> = {
-  ADMINISTRATEUR: "/administrateur",
-  AGENT: "/agent",
-  CLIENT: "/client",
-  CHAUFFEUR: "/chauffeur",
-};
-
-const isAuthRole = (value: unknown): value is AuthRole =>
-  typeof value === "string" && value in ROLE_REDIRECT;
-
-const readRolesCookie = (): AuthRole[] => {
-  if (typeof document === "undefined") return [];
-
-  const match = document.cookie
-    .split("; ")
-    .find((cookie) => cookie.startsWith("user_roles="));
-  if (!match) return [];
-
-  const raw = match.slice("user_roles=".length);
-  try {
-    const parsed = JSON.parse(decodeURIComponent(raw));
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter(isAuthRole);
-  } catch {
-    return [];
-  }
-};
-
-const getRoleRedirect = (roles: AuthRole[]) =>
-  roles.map((role) => ROLE_REDIRECT[role]).find(Boolean) ?? null;
+const defaultRole = workspaces[0]
 
 export default function LoginPage() {
   const router = useRouter();
@@ -77,71 +20,67 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let active = true;
+  const loginFields: ReusableField[] = [
+    {
+      name: "email",
+      label: "Adresse email",
+      type: "input",
+      inputType: "email",
+      placeholder: "vous@entreprise.com",
+      required: true,
+      labelClassName: "text-slate-700",
+      controlClassName:
+        "bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary",
+    },
+    {
+      name: "password",
+      label: "Mot de passe",
+      type: "input",
+      inputType: "password",
+      placeholder: "••••••••",
+      required: true,
+      labelClassName: "text-slate-700",
+      controlClassName:
+        "bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary",
+    },
+  ];
 
-    const resumeSession = async () => {
-      try {
-        const response = await api.get<{ success: boolean }>(
-          "/actions/auth/refresh"
-        );
-
-        if (!active || !response.data.success) return;
-
-        const redirectTo = getRoleRedirect(readRolesCookie());
-        if (redirectTo) {
-          router.replace(redirectTo);
-        }
-      } catch {
-        // Silent failure; keep user on login
-      }
-    };
-
-    resumeSession();
-    return () => {
-      active = false;
-    };
-  }, [router]);
-
-  async function handleSubmit(
-    event: FormEvent<HTMLFormElement>,
-    values: Record<string, FormDataEntryValue>
-  ) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>, values: Record<string, any>) {
     event.preventDefault();
     setLoading(true);
     setError(null);
 
     try {
-      const email = typeof values.email === "string" ? values.email : "";
-      const password =
-        typeof values.password === "string" ? values.password : "";
-      const res = await loginUser(email, password);
+      const res = await loginUser(values.email, values.password);
 
-      if (!res.success) {
+      if (res.success) {
+        // Redirect to the workspace dashboard
+        router.push(`/${defaultRole}`);
+      } else {
         setError(res.error || "Erreur inconnue lors de la connexion");
       }
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Erreur serveur";
-      setError(message);
+    } catch (err: any) {
+      setError(err.message || "Erreur serveur");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+    <div className="min-h-screen bg-linear-to-br from-slate-50 via-white to-slate-100">
       <div className="container mx-auto px-4 py-8">
+        {/* Back to Home Link */}
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-primary transition-colors mb-8"
         >
           <ArrowLeft className="h-4 w-4" />
-          Retour à l&apos;accueil
+          Retour à l'accueil
         </Link>
 
         <div className="flex items-center justify-center min-h-[calc(100vh-100px)]">
           <div className="grid lg:grid-cols-2 gap-12 max-w-5xl w-full">
+            {/* Left Column - Logo Section */}
             <div className="flex items-center justify-center">
               <div className="relative h-[50vh] w-full">
                 <Image
@@ -154,16 +93,15 @@ export default function LoginPage() {
               </div>
             </div>
 
+            {/* Right Column - Login Form */}
             <ReusableForm
               title="Connexion"
               description="Accédez à votre espace personnel"
-              onSubmit={handleSubmit}
+              onSubmit={(e, values) => handleSubmit(e, values)}
               fields={loginFields}
               submitLabel={loading ? "Connexion..." : "Se connecter"}
               secondaryLabel="Créer un compte"
-              onSecondaryAction={() =>
-                router.push("/auth/create-account")
-              }
+              onSecondaryAction={() => router.push("/auth/create-account")}
               footerNote={
                 <p className="text-xs text-center text-slate-500">
                   Une question ?{" "}
@@ -202,9 +140,9 @@ export default function LoginPage() {
               }
             />
 
-            {error ? (
+            {error && (
               <p className="text-red-500 text-center mt-4">{error}</p>
-            ) : null}
+            )}
           </div>
         </div>
       </div>

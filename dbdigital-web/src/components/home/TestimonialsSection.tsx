@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const testimonials = [
   {
     name: "M. Dupont",
-    role: "Directeur d’école primaire",
+    role: "Directeur d'école primaire",
     content: "Nous faisons appel à Generale Voyage depuis 5 ans pour tous nos voyages scolaires. Ponctualité, sécurité et gentillesse des conducteurs : nous ne changeons pas !",
     rating: 5,
     date: "Mars 2024",
@@ -63,7 +63,7 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/20">
+    <section className="py-16 md:py-24 bg-linear-to-b from-background to-muted/20">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Ils nous font confiance</h2>
@@ -81,7 +81,7 @@ export function TestimonialsSection() {
 
           {/* Main Testimonial Card */}
           <div className="relative">
-            <Card className="overflow-hidden border-none shadow-2xl bg-gradient-to-br from-background to-muted/30">
+            <Card className="overflow-hidden border-none shadow-2xl bg-linear-to-br from-background to-muted/30">
               <CardContent className="p-8 md:p-12">
                 <div className="flex flex-col items-center text-center gap-6">
                   {/* Quote Icon */}
@@ -107,12 +107,12 @@ export function TestimonialsSection() {
 
                   {/* Testimonial Content */}
                   <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl italic">
-                    &ldquo;{testimonials[currentIndex].content}&rdquo;
+                    "{testimonials[currentIndex].content}"
                   </p>
 
                   {/* Author Info */}
                   <div className="flex flex-col items-center gap-3 pt-4">
-                    <div className="h-16 w-16 rounded-full bg-gradient-to-r from-primary/20 to-primary/10 flex items-center justify-center overflow-hidden">
+                    <div className="h-16 w-16 rounded-full bg-linear-to-r from-primary/20 to-primary/10 flex items-center justify-center overflow-hidden">
                       <div className="relative h-12 w-12">
                         <Image
                           src={testimonials[currentIndex].avatar}
@@ -183,7 +183,7 @@ export function TestimonialsSection() {
           </div>
           <div className="text-center p-6 rounded-2xl bg-primary/5 hover:bg-primary/10 transition-all group">
             <div className="text-3xl font-bold text-primary mb-2">15+</div>
-            <p className="text-sm font-medium">années d’excellence</p>
+            <p className="text-sm font-medium">années d'excellence</p>
             <p className="text-xs text-muted-foreground mt-1">Au service des voyageurs</p>
           </div>
           <div className="text-center p-6 rounded-2xl bg-primary/5 hover:bg-primary/10 transition-all group">

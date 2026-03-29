@@ -48,8 +48,10 @@ const fleet = [
 ];
 
 export function FleetSection() {
+  const [selectedBus, setSelectedBus] = React.useState<number | null>(null);
+
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-muted/30 to-background">
+    <section className="py-16 md:py-24 bg-linear-to-b from-muted/30 to-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Notre Flotte</h2>
@@ -60,7 +62,12 @@ export function FleetSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {fleet.map((bus, index) => (
-            <div key={index} className="group relative">
+            <div
+              key={index}
+              className="group relative"
+              onMouseEnter={() => setSelectedBus(index)}
+              onMouseLeave={() => setSelectedBus(null)}
+            >
               {/* Card Container */}
               <div className="relative bg-background rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
                 
@@ -72,16 +79,16 @@ export function FleetSection() {
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent" />
                   
                   {/* Badge */}
                   <div className="absolute top-4 left-4">
                     <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
                       bus.badge === "Premium" 
-                        ? "bg-gradient-to-r from-yellow-500 to-orange-500 text-white"
+                        ? "bg-linear-to-r from-yellow-500 to-orange-500 text-white"
                         : bus.badge === "Populaire"
-                        ? "bg-gradient-to-r from-blue-500 to-cyan-500 text-white"
-                        : "bg-gradient-to-r from-green-500 to-emerald-500 text-white"
+                        ? "bg-linear-to-r from-blue-500 to-cyan-500 text-white"
+                        : "bg-linear-to-r from-green-500 to-emerald-500 text-white"
                     }`}>
                       {bus.badge}
                     </div>
@@ -134,14 +141,14 @@ export function FleetSection() {
                 </div>
 
                 {/* Decorative Element */}
-                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-primary/10 to-transparent rounded-bl-full pointer-events-none" />
+                <div className="absolute top-0 right-0 w-20 h-20 bg-linear-to-br from-primary/10 to-transparent rounded-bl-full pointer-events-none" />
               </div>
             </div>
           ))}
         </div>
 
         {/* Fleet Features Banner */}
-        <div className="mt-16 p-8 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent rounded-2xl">
+        <div className="mt-16 p-8 bg-linear-to-r from-primary/10 via-primary/5 to-transparent rounded-2xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="flex items-center gap-4">
               <div className="h-12 w-12 rounded-xl bg-primary/20 flex items-center justify-center">

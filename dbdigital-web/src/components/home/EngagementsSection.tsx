@@ -42,16 +42,17 @@ const engagements = [
   { 
     icon: Heart, 
     title: "Service personnalisé", 
-    desc: "À l’écoute de vos besoins",
+    desc: "À l'écoute de vos besoins",
     color: "from-red-500/20 to-red-600/10",
     iconColor: "text-red-600"
   },
 ];
 
 export function EngagementsSection() {
+  const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
 
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-background to-muted/20">
+    <section className="py-16 md:py-24 bg-linear-to-b from-background to-muted/20">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Nos Engagements</h2>
@@ -62,10 +63,15 @@ export function EngagementsSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {engagements.map((item, index) => (
-            <div key={index} className="group relative">
+            <div
+              key={index}
+              className="group relative"
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() => setHoveredIndex(null)}
+            >
               {/* Animated Background Gradient */}
               <div 
-                className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                className={`absolute inset-0 rounded-2xl bg-linear-to-br ${item.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
               />
               
               {/* Card Content */}
@@ -73,8 +79,8 @@ export function EngagementsSection() {
                 <div className="flex flex-col items-center text-center gap-4">
                   {/* Icon Container with Animation */}
                   <div className={`relative`}>
-                    <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${item.color} blur-xl transition-all duration-500 group-hover:blur-2xl opacity-0 group-hover:opacity-100`} />
-                    <div className={`relative h-16 w-16 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:rotate-3`}>
+                    <div className={`absolute inset-0 rounded-2xl bg-linear-to-br ${item.color} blur-xl transition-all duration-500 group-hover:blur-2xl opacity-0 group-hover:opacity-100`} />
+                    <div className={`relative h-16 w-16 rounded-2xl bg-linear-to-br ${item.color} flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:rotate-3`}>
                       <item.icon className={`h-8 w-8 ${item.iconColor} transition-all duration-300 group-hover:scale-110`} />
                     </div>
                   </div>
@@ -106,7 +112,7 @@ export function EngagementsSection() {
 
               {/* Decorative Corner */}
               <div className="absolute top-0 right-0 w-16 h-16 overflow-hidden pointer-events-none">
-                <div className={`absolute top-0 right-0 w-8 h-8 bg-gradient-to-br ${item.color} transform rotate-45 translate-x-4 -translate-y-4 transition-all duration-300 group-hover:translate-x-2 group-hover:-translate-y-2`} />
+                <div className={`absolute top-0 right-0 w-8 h-8 bg-linear-to-br ${item.color} transform rotate-45 translate-x-4 -translate-y-4 transition-all duration-300 group-hover:translate-x-2 group-hover:-translate-y-2`} />
               </div>
             </div>
           ))}
@@ -117,7 +123,7 @@ export function EngagementsSection() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-bold text-primary">15+</div>
-              <p className="text-sm text-muted-foreground mt-1">Années d’expérience</p>
+              <p className="text-sm text-muted-foreground mt-1">Années d'expérience</p>
             </div>
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-bold text-primary">500+</div>
