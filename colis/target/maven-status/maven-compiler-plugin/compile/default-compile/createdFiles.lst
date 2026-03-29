@@ -1,9 +1,0 @@
-dgdigital\colis\config\WebConfig.class
-dgdigital\colis\dto\ColisDto.class
-dgdigital\colis\model\DeliveryPriority.class
-dgdigital\colis\model\ParcelStatus.class
-dgdigital\colis\ColisApplication.class
-dgdigital\colis\controller\ColisController.class
-dgdigital\colis\model\Colis.class
-dgdigital\colis\repository\ColisRepository.class
-dgdigital\colis\service\ColisService.class

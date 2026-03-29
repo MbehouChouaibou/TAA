@@ -1,0 +1,69 @@
+package dbdigital.Njikammbehou.colis.dto;
+
+import dbdigital.Njikammbehou.colis.model.ColisStatus;
+import dbdigital.Njikammbehou.colis.model.ParcelType;
+import dbdigital.Njikammbehou.colis.model.PaymentMethod;
+import dbdigital.Njikammbehou.colis.model.PaymentStatus;
+import dbdigital.Njikammbehou.colis.model.ServiceLevel;
+import dbdigital.Njikammbehou.colis.model.ShipmentPriority;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.util.Set;
+import java.util.UUID;
+
+public record ColisResponse(
+        UUID id,
+        String trackingNumber,
+        String customerReference,
+        String labelCode,
+        String withdrawalCode,
+        String parcelDescription,
+        String currency,
+        ParcelType parcelType,
+        ServiceLevel serviceLevel,
+        PaymentMethod paymentMethod,
+        PaymentStatus paymentStatus,
+        ColisStatus status,
+        ShipmentPriority priority,
+        ContactInfoDto sender,
+        ContactInfoDto recipient,
+        AddressDto pickupAddress,
+        AddressDto deliveryAddress,
+        ParcelDimensionsDto dimensions,
+        BigDecimal weightKg,
+        Integer packageCount,
+        Boolean fragile,
+        Boolean perishable,
+        Boolean sealed,
+        Boolean insured,
+        Boolean requiresSignature,
+        Boolean cashOnDelivery,
+        BigDecimal declaredValue,
+        BigDecimal shippingFee,
+        BigDecimal insuranceFee,
+        BigDecimal codAmount,
+        String departureAgencyCode,
+        String departureAgencyName,
+        String arrivalAgencyCode,
+        String arrivalAgencyName,
+        UUID tripId,
+        String routeName,
+        String busNumber,
+        String recipientIdNumber,
+        LocalDateTime requestedPickupAt,
+        LocalDateTime estimatedPickupAt,
+        LocalDateTime estimatedDeliveryAt,
+        Instant depositedAtAgency,
+        Instant inTransitAt,
+        Instant arrivedAtAgency,
+        Instant availableForPickupAt,
+        Instant deliveredAt,
+        Set<String> handlingInstructions,
+        String failureReason,
+        String notes,
+        Instant createdAt,
+        Instant updatedAt
+) {
+}
