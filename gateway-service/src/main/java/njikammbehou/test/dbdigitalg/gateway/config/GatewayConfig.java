@@ -43,11 +43,6 @@ public class GatewayConfig {
                                 // Reservation service routes with resilience patterns
                                 .route("reservation-service", r -> r
                                                 .path("/api/reservations/**")
-                                                .filter((exchange, chain) -> {
-                                                        logger.debug("Routing to reservation service: {}",
-                                                                        exchange.getRequest().getURI());
-                                                        return chain.filter(exchange);
-                                                })
                                                 .circuitBreaker(config -> config
                                                                 .setName("reservation-service")
                                                                 .setFallbackUri("forward:/api/reservations/fallback"))
@@ -60,11 +55,6 @@ public class GatewayConfig {
                                 // Colis service routes with resilience patterns
                                 .route("colis-service", r -> r
                                                 .path("/api/colis/**")
-                                                .filter((exchange, chain) -> {
-                                                        logger.debug("Routing to colis service: {}",
-                                                                        exchange.getRequest().getURI());
-                                                        return chain.filter(exchange);
-                                                })
                                                 .circuitBreaker(config -> config
                                                                 .setName("colis-service")
                                                                 .setFallbackUri("forward:/api/colis/fallback"))
