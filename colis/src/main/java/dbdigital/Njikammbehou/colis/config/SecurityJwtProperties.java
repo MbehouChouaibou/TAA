@@ -15,21 +15,32 @@ public record SecurityJwtProperties(
         @Size(min = 32, message = "security.jwt.secret-key must contain at least 32 characters for HS256.")
         String secretKey,
         List<@NotBlank String> requiredRoles,
+        List<@NotBlank String> readRoles,
+        List<@NotBlank String> manageRoles,
+        List<@NotBlank String> statusRoles,
         String issuer,
         String roleClaim,
         String authoritiesClaim
 ) {
 
     public SecurityJwtProperties {
-        requiredRoles = requiredRoles == null || requiredRoles.isEmpty()
-                ? List.of("CLIENT", "AGENT", "ADMINISTRATEUR", "CHAUFFEUR")
-                : requiredRoles.stream()
-                .filter(StringUtils::hasText)
-                .map(String::trim)
-                .toList();
+        requiredRoles = normalizeRoles(requiredRoles, List.of("CLIENT", "AGENT", "ADMINISTRATEUR", "CHAUFFEUR"));
+        readRoles = normalizeRoles(readRoles, requiredRoles);
+        manageRoles = normalizeRoles(manageRoles, List.of("AGENT", "ADMINISTRATEUR"));
+        statusRoles = normalizeRoles(statusRoles, List.of("AGENT", "ADMINISTRATEUR", "CHAUFFEUR"));
 
         roleClaim = StringUtils.hasText(roleClaim) ? roleClaim.trim() : "roles";
         authoritiesClaim = StringUtils.hasText(authoritiesClaim) ? authoritiesClaim.trim() : "authorities";
         issuer = StringUtils.hasText(issuer) ? issuer.trim() : null;
+    }
+
+    private static List<String> normalizeRoles(List<String> roles, List<String> defaultRoles) {
+        if (roles == null || roles.isEmpty()) {
+            return defaultRoles;
+        }
+        return roles.stream()
+                .filter(StringUtils::hasText)
+                .map(String::trim)
+                .toList();
     }
 }

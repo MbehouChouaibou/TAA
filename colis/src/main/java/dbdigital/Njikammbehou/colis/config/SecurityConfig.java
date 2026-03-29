@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
@@ -74,7 +75,11 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(PUBLIC_ENDPOINTS).permitAll()
-                        .requestMatchers("/api/colis/**").hasAnyAuthority(requiredAuthorities(properties))
+                        .requestMatchers(HttpMethod.GET, "/api/colis/**").hasAnyAuthority(authoritiesFor(properties.readRoles()))
+                        .requestMatchers(HttpMethod.POST, "/api/colis").hasAnyAuthority(authoritiesFor(properties.manageRoles()))
+                        .requestMatchers(HttpMethod.PUT, "/api/colis/**").hasAnyAuthority(authoritiesFor(properties.manageRoles()))
+                        .requestMatchers(HttpMethod.PATCH, "/api/colis/*/status").hasAnyAuthority(authoritiesFor(properties.statusRoles()))
+                        .requestMatchers("/api/colis/**").denyAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(exceptions -> exceptions
@@ -160,8 +165,8 @@ public class SecurityConfig {
         );
     }
 
-    private static String[] requiredAuthorities(SecurityJwtProperties properties) {
-        return properties.requiredRoles().stream()
+    private static String[] authoritiesFor(List<String> roles) {
+        return roles.stream()
                 .map(SecurityConfig::asRoleAuthority)
                 .toArray(String[]::new);
     }
