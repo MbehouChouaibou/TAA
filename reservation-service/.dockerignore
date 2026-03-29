@@ -1,0 +1,18 @@
+# Maven
+target
+.mvnw
+.mvnw.cmd
+*.log
+
+# IDE
+.idea
+.vscode
+*.iml
+
+# Git
+.git
+.gitignore
+
+# OS
+.DS_Store
+Thumbs.db

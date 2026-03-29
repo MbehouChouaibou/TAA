@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: reservation-config
+data:
+  spring.datasource.url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/reservation}
+  reservation.auth-service.base-url: ${RESERVATION_AUTH_SERVICE_BASE_URL:http://auth-service:8081}
+  spring.jpa.hibernate.ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}

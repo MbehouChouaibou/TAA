@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  gateway:
+    build: .
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: production
+      # JWT Configuration
+      SECURITY_JWT_SECRET_KEY: 5f3f7405adc75dbb6ed0456c582f8d81b0d23fb479d4b02206cb960a8bd054f3
+      SECURITY_JWT_ISSUER: https://auth-service.railway.app
+      # Service Routes
+      GATEWAY_ROUTES_AUTH: http://auth-service:8081
+      GATEWAY_ROUTES_RESERVATION: http://reservation-service:8082
+      GATEWAY_ROUTES_COLIS: http://colis-service:8083
+    depends_on:
+      - auth-service
+      - reservation-service
+      - colis-service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  auth-service:
+    # Your auth service configuration
+    image: your-auth-service:latest
+    container_name: auth-service
+    ports:
+      - "8081:8081"
+    environment:
+      SECURITY_JWT_SECRET_KEY: 5f3f7405adc75dbb6ed0456c582f8d81b0d23fb479d4b02206cb960a8bd054f3
+
+  reservation-service:
+    # Your reservation service (current project)
+    image: reservation:latest
+    container_name: reservation-service
+    ports:
+      - "8082:8082"
+    environment:
+      SECURITY_JWT_SECRET_KEY: 5f3f7405adc75dbb6ed0456c582f8d81b0d23fb479d4b02206cb960a8bd054f3
+      SECURITY_JWT_ISSUER: https://auth-service.railway.app
+
+  colis-service:
+    # Your colis service configuration
+    image: your-colis-service:latest
+    container_name: colis-service
+    ports:
+      - "8083:8083"
+    environment:
+      SECURITY_JWT_SECRET_KEY: 5f3f7405adc75dbb6ed0456c582f8d81b0d23fb479d4b02206cb960a8bd054f3
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: gateway-db
+    environment:
+      POSTGRES_DB: gateway
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: changeme
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
