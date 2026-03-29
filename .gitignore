@@ -1,0 +1,88 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build artifacts
+target/
+build/
+*.class
+*.jar
+*.war
+
+# Maven
+.m2/
+pom.xml.bak
+mvnw
+mvnw.cmd
+.mvn/
+
+# Gradle (if using)
+.gradle/
+gradle-wrapper.jar
+
+# Environment files
+.env
+.env.local
+.env.railway
+.env.compose
+.env.compose.example
+.env.example
+*.jks
+*.p12
+
+# Database
+*.db
+*.sqlite
+*.h2.db
+
+# Node (for web projects)
+node_modules/
+npm-debug.log
+yarn-error.log
+dist/
+.next/
+out/
+
+# Expo (for mobile)
+.expo/
+.expo-shared/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Spring Boot
+*.log
+application-local.properties
+
+# Docker
+docker-compose.override.yml
+
+# Ignore frontend and docker-compose for now
+dbdigital-web/
+my-expo-app/
+docker-compose.gateway.yml
+
+# Project specific
+.sixth/
+*.iml
+.azure/
+.github/
+k8s/
+auth-stub/
+.m2repo/
+codex-settings.xml
+DEPLOYMENT.md
+HELP.md
+TESTING.md
+GATEWAY-INTEGRATION.md
+DOCKER-COMPOSE.md
+RAILWAY.md
+RAILWAY_DEPLOYMENT.md
+test-auth-service.ps1
+test-auth-service.sh
+test-inter-service-communication.sh

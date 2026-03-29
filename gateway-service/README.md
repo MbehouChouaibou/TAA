@@ -20,7 +20,7 @@ Spring Cloud Gateway service that provides a single entry point for all microser
 | `/auth/register` | auth-service:8081 | Registration endpoint |
 | `/auth/refresh` | auth-service:8081 | Token refresh |
 | `/api/reservations/**` | reservation-service:8082 | Reservation endpoints |
-| `/api/colis/**` | colis-service:8083 | Colis (package) endpoints |
+| `/api/colis/**` | colis-service:8080 | Colis (package) endpoints |
 
 ## Health Checks
 
