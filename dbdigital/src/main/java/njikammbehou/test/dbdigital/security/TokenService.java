@@ -6,7 +6,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
+import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -17,10 +19,14 @@ public class TokenService {
     private final RefreshTokenStore refreshTokenStore;
 
     public TokenPair createTokenPair(String email, Set<String> roles) {
+        Set<String> authorities = new HashSet<>(roles);
+        Set<String> baseRoles = authorities.stream()
+                .map(role -> role.startsWith("ROLE_") ? role.substring(5) : role)
+                .filter(StringUtils::hasText)
+                .collect(Collectors.toSet());
         TokenPair pair = new TokenPair(
-                jwtProvider.generateAccessToken(email, roles),
-                jwtProvider.generateRefreshToken(email)
-        );
+                jwtProvider.generateAccessToken(email, authorities, baseRoles),
+                jwtProvider.generateRefreshToken(email));
         refreshTokenStore.store(email, pair.refreshToken());
         return pair;
     }
@@ -54,13 +60,14 @@ public class TokenService {
     }
 
     public boolean isRefreshTokenValid(String refreshToken) {
-        if (refreshToken == null || !jwtProvider.validateToken(refreshToken)) return false;
+        if (refreshToken == null || !jwtProvider.validateToken(refreshToken))
+            return false;
         String email = jwtProvider.getSubject(refreshToken);
         return refreshTokenStore.matches(email, refreshToken);
     }
 
-    public Set<String> extractRoles(String accessToken) {
-        return jwtProvider.getRoles(accessToken);
+    public Set<String> extractAuthorities(String accessToken) {
+        return jwtProvider.getAuthorities(accessToken);
     }
 
     public boolean validateAccessToken(String accessToken) {

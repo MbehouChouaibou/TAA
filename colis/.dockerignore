@@ -1,0 +1,11 @@
+.git
+.gitignore
+.m2repo
+.mvn/wrapper/maven-wrapper.jar
+.sixth
+target
+railway.json
+README.md
+HELP.md
+RAILWAY.md
+*.log

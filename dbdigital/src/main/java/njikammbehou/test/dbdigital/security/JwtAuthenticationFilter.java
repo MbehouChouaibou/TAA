@@ -86,7 +86,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private void setAuthentication(String accessToken) {
         String email = tokenService.getSubject(accessToken);
-        List<SimpleGrantedAuthority> authorities = tokenService.extractRoles(accessToken).stream()
+        List<SimpleGrantedAuthority> authorities = tokenService.extractAuthorities(accessToken).stream()
                 .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
         UsernamePasswordAuthenticationToken authentication =

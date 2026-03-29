@@ -1,0 +1,20 @@
+services:
+  auth-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dbdigital:latest
+    ports:
+      - "${PORT:-8081}:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: "${SPRING_PROFILES_ACTIVE:-h2}"
+      SPRING_DATASOURCE_URL: "${SPRING_DATASOURCE_URL:-jdbc:postgresql://localhost:5432/dbauthentification}"
+      SPRING_DATASOURCE_USERNAME: "${SPRING_DATASOURCE_USERNAME:-postgres}"
+      SPRING_DATASOURCE_PASSWORD: "${SPRING_DATASOURCE_PASSWORD:-Njikam675@}"
+      SECURITY_JWT_SECRET_KEY: "${SECURITY_JWT_SECRET_KEY:-change-me-please-very-secret-key-change-this}"
+      SECURITY_JWT_ISSUER: "${SECURITY_JWT_ISSUER:-http://localhost:8081}"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5

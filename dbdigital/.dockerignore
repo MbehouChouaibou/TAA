@@ -1,0 +1,10 @@
+target
+**/target
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+*.log
+.DS_Store
+.git
+.idea
+Dockerfile
+*.md
