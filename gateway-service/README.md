@@ -32,22 +32,40 @@ Spring Cloud Gateway service that provides a single entry point for all microser
 ## Environment Variables
 
 ```bash
-SECURITY_JWT_SECRET_KEY=5f3f7405adc75dbb6ed0456c582f8d81b0d23fb479d4b02206cb960a8bd054f3
-SECURITY_JWT_ISSUER=https://auth-service.railway.app
+SPRING_PROFILES_ACTIVE=railway
+PORT=8080
+SECURITY_JWT_SECRET_KEY=<shared-secret>
+SECURITY_JWT_ISSUER=<auth-service-public-url>
+AUTHENTIFICATION_SERVICE_URL=http://authentification-service.railway.internal:8080
+COLIS_SERVICE_URL=http://colis-service.railway.internal:8080
+RESERVATION_SERVICE_URL=http://reservation-service.railway.internal:8080
 ```
 
 ## Railway Deployment
 
-1. Connect to Railway CLI
-2. Create new project or use existing
-3. Deploy: `railway up`
-4. Set environment variables via Railway dashboard or CLI
+1. Create or open the Railway service for this repository.
+2. Set these service variables before deploy:
+   `SPRING_PROFILES_ACTIVE=railway`
+   `PORT=8080`
+   `SECURITY_JWT_SECRET_KEY=<shared-secret>`
+   `SECURITY_JWT_ISSUER=<auth-service-public-url>`
+   `AUTHENTIFICATION_SERVICE_URL=http://authentification-service.railway.internal:8080`
+   `COLIS_SERVICE_URL=http://colis-service.railway.internal:8080`
+   `RESERVATION_SERVICE_URL=http://reservation-service.railway.internal:8080`
+3. Deploy with `railway up`.
+4. Confirm Railway healthcheck reaches `GET /actuator/health/readiness`.
+
+Railway notes:
+
+- This repo's `railway.json` now uses Railway's config-as-code fields for a Dockerfile deployment and a readiness healthcheck.
+- Railway variables should be created in the service Variables tab or imported from [.env.example](/c:/Users/EVERMATE/Nkoabang/gateway-service/.env.example); they are not managed through `railway.json`.
+- The internal service URLs assume the other Railway services are reachable on port `8080`. If another service uses a different internal port, update the corresponding `*_SERVICE_URL`.
 
 ## Local Development
 
 ```bash
 # Build
-./mvnw clean package
+mvn clean package
 
 # Run
 java -jar target/gateway-0.0.1-SNAPSHOT.jar

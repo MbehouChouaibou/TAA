@@ -1,28 +1,14 @@
 {
-  "$schema": "https://railway.app/railway.schema.json",
+  "$schema": "https://railway.com/railway.schema.json",
   "build": {
-    "builder": "docker",
-    "dockerfile": "Dockerfile"
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "Dockerfile"
   },
   "deploy": {
-    "start": "java -XX:+UseContainerSupport -Xms256m -Xmx512m -XX:+UseG1GC -jar /app/reservation.jar",
-    "healthchecks": {
-      "readiness": {
-        "command": ["CMD", "curl", "-f", "http://localhost:8080/actuator/health/readiness"],
-        "initialDelaySeconds": 15,
-        "periodSeconds": 10
-      },
-      "liveness": {
-        "command": ["CMD", "curl", "-f", "http://localhost:8080/actuator/health/liveness"],
-        "initialDelaySeconds": 30,
-        "periodSeconds": 20
-      }
-    }
-  },
-  "variables": {
-    "SPRING_PROFILES_ACTIVE": "production",
-    "JAVA_OPTS": "-XX:+UseContainerSupport -Xms256m -Xmx512m",
-    "SECURITY_JWT_SECRET_KEY": "5f3f7405adc75dbb6ed0456c582f8d81b0d23fb479d4b02206cb960a8bd054f3",
-    "SECURITY_JWT_ISSUER": "https://auth-service.railway.app"
+    "startCommand": "java -XX:+UseContainerSupport -Xms256m -Xmx512m -XX:+UseG1GC -jar /app/reservation.jar",
+    "healthcheckPath": "/actuator/health",
+    "healthcheckTimeout": 300,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
   }
 }

@@ -1,18 +1,17 @@
 package njikammbehou.test.dbdigitalg.gateway.config;
 
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
-import io.github.resilience4j.core.registry.EntryAddedEvent;
-import io.github.resilience4j.core.registry.RegistryEventConsumer;
-import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import java.util.function.Function;
-import org.springframework.web.server.ServerWebExchange;
+
+import io.github.resilience4j.core.registry.EntryAddedEvent;
+import io.github.resilience4j.core.registry.RegistryEventConsumer;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 
 @Configuration
 public class GatewayConfig {
@@ -29,8 +28,7 @@ public class GatewayConfig {
         private String reservationServiceUrl;
 
         @Bean
-        public RouteLocator customRouteLocator(RouteLocatorBuilder builder,
-                        CircuitBreakerRegistry circuitBreakerRegistry) {
+        public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
                 return builder.routes()
                                 // Auth service routes
                                 .route("auth-service", r -> r
@@ -43,9 +41,9 @@ public class GatewayConfig {
                                 // Reservation service routes with resilience patterns
                                 .route("reservation-service", r -> r
                                                 .path("/api/reservations/**")
-                                                .circuitBreaker(config -> config
+                                                .filters(f -> f.circuitBreaker(config -> config
                                                                 .setName("reservation-service")
-                                                                .setFallbackUri("forward:/api/reservations/fallback"))
+                                                                .setFallbackUri("forward:/api/reservations/fallback")))
                                                 .uri(reservationServiceUrl))
 
                                 .route("reservation-service-fallback", r -> r
@@ -55,9 +53,9 @@ public class GatewayConfig {
                                 // Colis service routes with resilience patterns
                                 .route("colis-service", r -> r
                                                 .path("/api/colis/**")
-                                                .circuitBreaker(config -> config
+                                                .filters(f -> f.circuitBreaker(config -> config
                                                                 .setName("colis-service")
-                                                                .setFallbackUri("forward:/api/colis/fallback"))
+                                                                .setFallbackUri("forward:/api/colis/fallback")))
                                                 .uri(colisServiceUrl))
 
                                 .route("colis-service-fallback", r -> r
@@ -75,12 +73,25 @@ public class GatewayConfig {
                                                 .path("/colis/health/**")
                                                 .uri(colisServiceUrl))
 
+                                // OpenAPI docs aggregation routes
+                                .route("openapi-auth", r -> r
+                                                .path("/openapi/auth")
+                                                .filters(f -> f.setPath("/v3/api-docs"))
+                                                .uri(authentificationServiceUrl))
+                                .route("openapi-reservation", r -> r
+                                                .path("/openapi/reservations")
+                                                .filters(f -> f.setPath("/v3/api-docs"))
+                                                .uri(reservationServiceUrl))
+                                .route("openapi-colis", r -> r
+                                                .path("/openapi/colis")
+                                                .filters(f -> f.setPath("/v3/api-docs"))
+                                                .uri(colisServiceUrl))
+
                                 .build();
         }
 
         @Bean
-        public RegistryEventConsumer<CircuitBreaker> myRegistryEventConsumer(
-                        CircuitBreakerRegistry circuitBreakerRegistry) {
+        public RegistryEventConsumer<CircuitBreaker> myRegistryEventConsumer() {
                 return new RegistryEventConsumer<CircuitBreaker>() {
                         @Override
                         public void onEntryAddedEvent(EntryAddedEvent<CircuitBreaker> entryAddedEvent) {

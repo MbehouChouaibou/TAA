@@ -34,6 +34,7 @@ public class ReservationSecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/reservations").hasAnyRole("CLIENT", "AGENT", "ADMINISTRATEUR")
                         .requestMatchers(HttpMethod.GET, "/api/reservations").hasAnyRole("AGENT", "ADMINISTRATEUR")

@@ -1,10 +1,9 @@
 # Multi-stage build for Spring Boot application
-FROM maven:3.9.6-eclipse-temurin-17 as build
+FROM maven:3.9.6-eclipse-temurin-17 AS build
 WORKDIR /workspace
-COPY pom.xml mvnw ./
-COPY .mvn .mvn
+COPY pom.xml ./
 COPY src src
-RUN chmod +x mvnw && ./mvnw -DskipTests package -DskipTests
+RUN mvn -B -DskipTests package
 
 # Production runtime image (minimalist - Railway optimized)
 FROM eclipse-temurin:17-jre-alpine
@@ -21,11 +20,11 @@ USER appuser
 
 EXPOSE 8080
 
-# Railway will read this as the start command
+# Let the runtime profile come from SPRING_PROFILES_ACTIVE so the same image
+# can be used for local Docker and Railway deployments.
 ENTRYPOINT ["java", \
   "-XX:+UseContainerSupport", \
   "-Xms256m", \
   "-Xmx512m", \
   "-XX:+UseG1GC", \
-  "-Dspring.profiles.active=production", \
   "-jar", "/app/reservation.jar"]

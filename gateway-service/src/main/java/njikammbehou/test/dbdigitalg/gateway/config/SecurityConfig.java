@@ -29,9 +29,11 @@ public class SecurityConfig {
                 .authorizeExchange(exchanges -> exchanges
                         // Public endpoints (no auth required)
                         .pathMatchers("/auth/login", "/auth/register", "/auth/refresh").permitAll()
+                        .pathMatchers("/api/auth/login", "/api/auth/register", "/api/auth/refresh").permitAll()
                         .pathMatchers("/api/auth/forgot-password", "/api/auth/reset-password").permitAll()
                         .pathMatchers("/actuator/health/**").permitAll()
-                        .pathMatchers("/**/health/**").permitAll()
+                        .pathMatchers("/auth/health/**", "/reservations/health/**", "/colis/health/**").permitAll()
+                        .pathMatchers("/swagger-ui.html", "/swagger-ui/**", "/webjars/**", "/v3/api-docs/**", "/openapi/**").permitAll()
                         .pathMatchers("/api/reservations/fallback").permitAll()
 
                         // Reservation Service - Public endpoints
