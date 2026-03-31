@@ -14,6 +14,7 @@ export function HeroSection() {
           src="/siege.jpg"
           alt="Generale Voyage bus interior"
           fill
+          sizes="100vw"
           className="object-cover"
           priority
         />

@@ -1,5 +1,11 @@
-import WorkspacePage from "@/components/workspaces/WorkspacePage";
+import { WorkspaceDashboardContent } from "@/components/layout/WorkspaceDashboardContent";
+import { RouteReady } from "@/components/layout/RouteReady";
 
 export default function AgentWorkspace() {
-  return <WorkspacePage slug="agent" />;
+  return (
+    <>
+      <RouteReady />
+      <WorkspaceDashboardContent slug="agent" />
+    </>
+  );
 }

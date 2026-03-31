@@ -1,39 +1,41 @@
-import React from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import type { AdminSection } from "@/components/admin/adminSections";
+import { RouteReady } from "@/components/layout/RouteReady";
+import type { AdminSection } from "@/types/admin";
+import { AccountsSection } from "@/components/admin/sections/AccountsSection";
 import { OverviewSection } from "@/components/admin/sections/OverviewSection";
-import { SecuritySection } from "@/components/admin/sections/SecuritySection";
-import { TeamSection } from "@/components/admin/sections/TeamSection";
-import adminSections from "@/components/admin/adminSections";
-import { WorkspaceLayout } from "@/layout/WorkspaceLayout";
+import { ParcelsSection } from "@/components/admin/sections/ParcelsSection";
+import { ProfileSection } from "@/components/admin/sections/ProfileSection";
+import { ReservationsSection } from "@/components/admin/sections/ReservationsSection";
+import adminSections from "@/lib/navigation/admin-sections";
+import type { SectionComponent, SectionPageProps } from "@/types/pages";
 
-const sectionComponents: Record<AdminSection["id"], () => React.JSX.Element> = {
+const sectionComponents: Record<AdminSection["id"], SectionComponent> = {
   overview: OverviewSection,
-  team: TeamSection,
-  security: SecuritySection,
+  accounts: AccountsSection,
+  reservations: ReservationsSection,
+  colis: ParcelsSection,
+  profile: ProfileSection,
 };
 
 const sectionMetadata: Record<string, Metadata> = {
   overview: { title: "Vue d'ensemble | Admin" },
-  team: { title: "Équipe | Admin" },
-  security: { title: "Sécurité | Admin" },
+  accounts: { title: "Comptes | Admin" },
+  reservations: { title: "Reservations | Admin" },
+  colis: { title: "Colis | Admin" },
+  profile: { title: "Profil | Admin" },
 };
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ section: string }>;
-}): Promise<Metadata> {
+}: SectionPageProps): Promise<Metadata> {
   const { section } = await params;
   return sectionMetadata[section] ?? { title: "Administration" };
 }
 
 export default async function AdminSectionPage({
   params,
-}: {
-  params: Promise<{ section: string }>;
-}) {
+}: SectionPageProps) {
   const { section: sectionId } = await params;
   const section = adminSections.find((item) => item.id === sectionId);
 
@@ -42,50 +44,13 @@ export default async function AdminSectionPage({
   }
 
   const SectionContent = sectionComponents[section.id] ?? OverviewSection;
-  const navigationItems = adminSections.map((item) => ({
-    label: item.label,
-    href: `/administrateur/${item.id}`,
-    icon: item.icon,
-  }));
 
   return (
-    <WorkspaceLayout
-      title="DBDigital Admin"
-      navbarLinks={navigationItems}
-      navbarActions={[{ label: "Connexion", href: "/auth/login", icon: "logout" }]}
-      sidebarTitle="Administration"
-      sidebarSubtitle="Pilotage des operations"
-      sidebarGroups={[
-        {
-          id: "admin-core",
-          label: "Gestion",
-          items: adminSections.map((item) => ({
-            id: item.id,
-            label: item.label,
-            href: `/administrateur/${item.id}`,
-            icon: item.icon,
-            badge: item.badge,
-          })),
-        },
-      ]}
-      sidebarFooterItems={[
-        {
-          id: "admin-home",
-          label: "Accueil",
-          href: "/",
-          icon: "home",
-        },
-      ]}
-    >
-      <section className="space-y-6">
-        <header className="space-y-1">
-          <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-            {section.label}
-          </p>
-          <h1 className="text-3xl font-semibold text-foreground">{section.label}</h1>
-        </header>
+    <section className="flex h-full w-full min-w-0 flex-1 flex-col px-4 py-4 sm:px-6 sm:py-6">
+      <RouteReady />
+      <div className="w-full min-w-0 flex-1">
         <SectionContent />
-      </section>
-    </WorkspaceLayout>
+      </div>
+    </section>
   );
 }

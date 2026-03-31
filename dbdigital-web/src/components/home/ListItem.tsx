@@ -1,6 +1,6 @@
 import {NavigationMenuLink,} from "@/components/ui/navigation-menu";
 
-import { ListItemProps } from "@/types/ListItemProps";
+import { ListItemProps } from "@/types/ui/list-item";
 import { Link } from "lucide-react";
 export const ListItem = ({ title, children, href, icon: Icon, ...props }: ListItemProps) => {
   return (

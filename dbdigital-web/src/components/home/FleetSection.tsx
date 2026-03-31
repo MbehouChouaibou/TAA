@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import Image from "next/image";
 import { Bus, Wifi, Battery, Users, Wind, Coffee, ChevronRight, Star } from "lucide-react";
 
@@ -48,8 +47,6 @@ const fleet = [
 ];
 
 export function FleetSection() {
-  const [selectedBus, setSelectedBus] = React.useState<number | null>(null);
-
   return (
     <section className="py-16 md:py-24 bg-linear-to-b from-muted/30 to-background">
       <div className="container mx-auto px-4 md:px-6">
@@ -65,8 +62,6 @@ export function FleetSection() {
             <div
               key={index}
               className="group relative"
-              onMouseEnter={() => setSelectedBus(index)}
-              onMouseLeave={() => setSelectedBus(null)}
             >
               {/* Card Container */}
               <div className="relative bg-background rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
@@ -77,6 +72,7 @@ export function FleetSection() {
                     src={bus.image}
                     alt={bus.type}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent" />

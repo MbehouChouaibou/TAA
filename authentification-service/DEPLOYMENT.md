@@ -31,9 +31,11 @@ Railway auto-detects `Dockerfile`s. To deploy:
    * `SECURITY_JWT_SECRET_KEY=5f3f7405adc75dbb6ed0456c582f8d81b0d23fb479d4b02206cb960a8bd054f3` (generated secure key)
    * `SECURITY_JWT_ISSUER` (the shared issuer URL that other services will trust - set to your Railway app URL)
    * `SPRING_JPA_HIBERNATE_DDL_AUTO=validate` (Flyway handles migrations)
-   * `APP_ADMIN_ENABLED=false` (Disable default admin user in production)
+   * `APP_ADMIN_ENABLED=false` and `APP_ADMIN_BOOTSTRAP_MODE=DISABLED` (keep startup bootstrap off by default)
    * `LOGGING_LEVEL_ROOT=INFO` (adjust logging level as needed)
 3. Railway builds the Dockerfile, runs `./mvnw clean package`, and runs the resulting image automatically.
+
+For intentional admin recovery or first-time bootstrap, see `ADMIN_BOOTSTRAP.md`.
 
 If your frontend or `colis` service needs to talk to this auth service, add the service URL created by Railway to their environment variables and update the `SECURITY_JWT_SECRET_KEY` there so both systems continue to trust the same HS256 key.
 

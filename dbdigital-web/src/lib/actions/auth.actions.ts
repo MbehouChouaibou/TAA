@@ -1,64 +1,50 @@
 // src/lib/actions/auth.actions.ts
-import { api } from "@/lib/actions/bff";
+import { api } from "@/lib/api/bff";
+import { actionRoutes } from "@/lib/routes/action-routes";
+import type {
+  ActionResponse,
+  LoginActionResponse,
+  LoginCredentials,
+  RefreshActionResponse,
+  RegisterPayload,
+} from "@/types/auth";
 
-type AuthUser = {
-  email: string;
-  roles: string[];
-};
+const getActionErrorMessage = (error: unknown, fallback: string) =>
+  error instanceof Error ? error.message : fallback;
 
-type LoginResponse = {
-  error?: string;
-  success: boolean;
-  redirectTo: string;
-  user: AuthUser;
-};
-
-type RefreshResponse = {
-  success: boolean;
-  accessToken?: string;
-  user?: AuthUser;
-  error?: string;
-};
-
-export async function login(data: {
-  email: string;
-  password: string;
-}): Promise<LoginResponse> {
+export async function login(data: LoginCredentials): Promise<LoginActionResponse> {
   try {
-    const response = await api.post<LoginResponse>("/actions/auth/login", data);
+    const response = await api.post<LoginActionResponse>(actionRoutes.auth.login, data);
     return response.data;
-  } catch (error: any) {
-    const message =
-      error?.response?.data?.error ||
-      error?.message ||
-      "Login failed";
-
-    throw new Error(message);
+  } catch (error: unknown) {
+    throw new Error(getActionErrorMessage(error, "Login failed"));
   }
 }
 
 export async function logout(): Promise<void> {
   try {
-    await api.post("/actions/auth/logout");
-  } catch (error: any) {
-    const message =
-      error?.response?.data?.error ||
-      error?.message ||
-      "Logout failed";
-
-    throw new Error(message);
+    await api.post(actionRoutes.auth.logout);
+  } catch (error: unknown) {
+    throw new Error(getActionErrorMessage(error, "Logout failed"));
   }
 }
 
-export async function refreshToken(): Promise<RefreshResponse> {
+export async function refreshToken(): Promise<RefreshActionResponse> {
   try {
-    const response = await api.get<RefreshResponse>("/actions/auth/refresh");
+    const response = await api.get<RefreshActionResponse>(actionRoutes.auth.refresh);
     return response.data;
-  } catch (error: any) {
+  } catch (error: unknown) {
+    throw new Error(getActionErrorMessage(error, "Session expired"));
+  }
+}
+
+export async function register(data: RegisterPayload): Promise<ActionResponse> {
+  try {
+    const response = await api.post<ActionResponse>(actionRoutes.auth.register, data);
+    return response.data;
+  } catch (error: unknown) {
     const message =
-      error?.response?.data?.error ||
-      error?.message ||
-      "Session expired";
+      error instanceof Error ? error.message : "Registration failed";
 
     throw new Error(message);
   }

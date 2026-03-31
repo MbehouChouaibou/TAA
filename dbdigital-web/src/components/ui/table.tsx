@@ -6,7 +6,7 @@ export function Table({
   ...props
 }: React.HTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="w-full overflow-auto">
+    <div className="w-full overflow-x-auto overflow-y-hidden">
       <table
         className={cn("w-full caption-bottom text-sm", className)}
         {...props}
@@ -67,11 +67,11 @@ export function TableRow({
 export function TableHead({
   className,
   ...props
-}: React.HTMLAttributes<HTMLTableCellElement>) {
+}: React.ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
       className={cn(
-        "h-12 px-4 text-left align-middle text-xs font-semibold uppercase tracking-wide text-muted-foreground",
+        "h-12 px-3 text-left align-middle text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:px-4",
         className
       )}
       {...props}
@@ -82,8 +82,8 @@ export function TableHead({
 export function TableCell({
   className,
   ...props
-}: React.HTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn("p-4 align-middle", className)} {...props} />;
+}: React.TdHTMLAttributes<HTMLTableCellElement>) {
+  return <td className={cn("p-3 align-middle sm:p-4", className)} {...props} />;
 }
 
 export function TableCaption({

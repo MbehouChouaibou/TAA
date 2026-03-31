@@ -12,5 +12,17 @@ public class AdminProperties {
     private String email;
     private String password;
     private Set<String> roles = new LinkedHashSet<>(Set.of("ADMINISTRATEUR"));
-    private boolean enabled = true;
+    /**
+     * Legacy switch kept for backward compatibility.
+     * Prefer app.admin.bootstrap-mode for explicit startup behavior.
+     */
+    private boolean enabled = false;
+    private AdminBootstrapMode bootstrapMode = AdminBootstrapMode.DISABLED;
+
+    public AdminBootstrapMode resolveBootstrapMode() {
+        if (bootstrapMode != null && bootstrapMode != AdminBootstrapMode.DISABLED) {
+            return bootstrapMode;
+        }
+        return enabled ? AdminBootstrapMode.CREATE_IF_MISSING : AdminBootstrapMode.DISABLED;
+    }
 }

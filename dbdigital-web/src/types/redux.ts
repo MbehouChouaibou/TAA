@@ -1,4 +1,4 @@
-import type { store } from "@/context/redux/store";
+import type { store } from "@/lib/state/store";
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

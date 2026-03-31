@@ -200,7 +200,7 @@ export function Footer() {
                 className="flex-1 md:w-64 px-4 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <button className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-all whitespace-nowrap">
-                S'abonner
+                S&apos;abonner
               </button>
             </form>
           </div>

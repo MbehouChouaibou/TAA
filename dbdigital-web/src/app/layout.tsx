@@ -1,27 +1,31 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-
-import { ReduxProvider } from "@/context/redux/ReduxProvider";
+import { ReduxProvider } from "@/lib/state/ReduxProvider";
 import { LoadingBarProvider } from "@/context/loading/LoadingBarContext";
 import { LoadingBar } from "@/context/loading/LoadingBar";
+import { NavigationProgress } from "@/context/loading/NavigationProgress";
 import { Toaster } from "@/components/ui/sonner";
+import { getAppBaseUrl } from "@/lib/env";
 
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "DBDigital",
+  metadataBase: getAppBaseUrl(),
+  title: {
+    default: "General Express",
+    template: "%s | General Express",
+  },
   description:
     "Service d'authentification et redirection vers les workspaces.",
+  applicationName: "General Express",
+  icons: {
+    icon: "/Logo.png",
+    shortcut: "/Logo.png",
+    apple: "/Logo.png",
+  },
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({
@@ -31,19 +35,20 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="fr"
+      className="h-full antialiased"
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col font-sans">
         <LoadingBarProvider>
-          {/* 🔥 GLOBAL PROGRESS BAR */}
           <LoadingBar />
+          <Suspense fallback={null}>
+            <NavigationProgress />
+          </Suspense>
 
           <ReduxProvider>
             {children}
           </ReduxProvider>
-
-          <Toaster  position="top-center"/>
+          <Toaster position="top-center" />
         </LoadingBarProvider>
       </body>
     </html>

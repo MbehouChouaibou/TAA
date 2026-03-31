@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 import type {
   FormBuilderProps,
   FormFieldConfig,
-} from "@/types/forms";
+} from "@/types/ui/form";
 
 export const FormBuilder = ({
   title,
@@ -139,9 +139,20 @@ export const FormBuilder = ({
 
   const hasFields = Array.isArray(fields) && fields.length > 0;
 
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    if (!onSubmit) {
+      return;
+    }
+
+    const formData = new FormData(event.currentTarget);
+    const values = Object.fromEntries(formData.entries());
+
+    onSubmit(event, values);
+  };
+
   return (
     <div className={cn("w-full", className)}>
-      <form onSubmit={onSubmit}>
+      <form onSubmit={handleSubmit}>
         <FieldGroup>
           <FieldSet>
             <FieldLegend className="text-slate-900 text-xl text-center">

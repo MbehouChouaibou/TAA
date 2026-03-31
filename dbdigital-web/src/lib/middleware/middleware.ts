@@ -1,11 +1,12 @@
-// src/middleware.ts  ← place this at the root of /src
 import { NextRequest, NextResponse } from "next/server";
 
 // ── Public paths — never intercepted ────────────────────────────────────────
 const PUBLIC_PATHS = [
-  "/login",
-  "/actions/auth/Login",
-  "/actions/auth/Logout",
+  "/auth/login",
+  "/auth/create-account",
+  "/auth/forgot-password",
+  "/actions/auth/login",
+  "/actions/auth/logout",
   "/actions/auth/refresh",
   "/_next",
   "/favicon.ico",
@@ -38,13 +39,15 @@ export function middleware(req: NextRequest) {
   const accessToken  = req.cookies.get("access_token")?.value;
   const userRolesRaw = req.cookies.get("user_roles")?.value;
 
-  // 2. Only intercept /workspace/* routes
-  const isWorkspace = pathname.startsWith("/workspace");
-  if (!isWorkspace) return NextResponse.next();
+  // 2. Only intercept protected workspace routes
+  const isProtectedWorkspace = Object.keys(WORKSPACE_ROLES).some((workspace) =>
+    pathname.startsWith(workspace)
+  );
+  if (!isProtectedWorkspace) return NextResponse.next();
 
   // 3. Not logged in → login page
   if (!accessToken) {
-    return NextResponse.redirect(new URL("/login", req.url));
+    return NextResponse.redirect(new URL("/auth/login", req.url));
   }
 
   // 4. Check token expiry
@@ -56,10 +59,10 @@ export function middleware(req: NextRequest) {
     );
     const now = Math.floor(Date.now() / 1000);
     if (payload.exp && payload.exp < now) {
-      return NextResponse.redirect(new URL("/login", req.url));
+      return NextResponse.redirect(new URL("/auth/login", req.url));
     }
   } catch {
-    return NextResponse.redirect(new URL("/login", req.url));
+    return NextResponse.redirect(new URL("/auth/login", req.url));
   }
 
   // 5. Parse roles
@@ -83,7 +86,7 @@ export function middleware(req: NextRequest) {
         .map((r) => ROLE_REDIRECT[r])
         .find(Boolean);
       return NextResponse.redirect(
-        new URL(correctWorkspace || "/login", req.url)
+        new URL(correctWorkspace || "/auth/login", req.url)
       );
     }
   }
@@ -97,3 +100,5 @@ export function middleware(req: NextRequest) {
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
+
+export const proxy = middleware;

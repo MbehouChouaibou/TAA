@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -118,10 +119,38 @@ public class AggregatedOpenApiController {
     }
 
     private String baseUrl(org.springframework.http.server.reactive.ServerHttpRequest request) {
+        String forwardedProto = firstHeader(request, "X-Forwarded-Proto");
+        String forwardedHost = firstHeader(request, "X-Forwarded-Host");
+        String forwardedPort = firstHeader(request, "X-Forwarded-Port");
+
+        if (StringUtils.hasText(forwardedProto) && StringUtils.hasText(forwardedHost)) {
+            return forwardedBaseUrl(forwardedProto, forwardedHost, forwardedPort);
+        }
+
         URI uri = request.getURI();
         int port = uri.getPort();
         String portSegment = port > 0 && port != 80 && port != 443 ? ":" + port : "";
         return uri.getScheme() + "://" + uri.getHost() + portSegment;
+    }
+
+    private String forwardedBaseUrl(String proto, String host, String port) {
+        String normalizedProto = proto.split(",")[0].trim();
+        String normalizedHost = host.split(",")[0].trim();
+        String normalizedPort = StringUtils.hasText(port) ? port.split(",")[0].trim() : "";
+
+        if (normalizedHost.contains(":")) {
+            return normalizedProto + "://" + normalizedHost;
+        }
+
+        if (!StringUtils.hasText(normalizedPort) || "80".equals(normalizedPort) || "443".equals(normalizedPort)) {
+            return normalizedProto + "://" + normalizedHost;
+        }
+
+        return normalizedProto + "://" + normalizedHost + ":" + normalizedPort;
+    }
+
+    private String firstHeader(org.springframework.http.server.reactive.ServerHttpRequest request, String name) {
+        return request.getHeaders().getFirst(name);
     }
 
     private record ServiceSpec(String name, String baseUrl) {

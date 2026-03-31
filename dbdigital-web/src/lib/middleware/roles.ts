@@ -1,6 +1,5 @@
 // src/lib/middleware/roles.ts
-
-export type Role = "ADMINISTRATEUR" | "AGENT" | "CLIENT" | "CHAUFFEUR";
+import type { AuthRole as Role } from "@/types/auth";
 
 export const ROLE_REDIRECT: Record<Role, string> = {
   ADMINISTRATEUR: "/workspace/admin",
@@ -27,7 +26,7 @@ export function getWorkspaceForRoles(roles: string[]): string {
     const redirect = ROLE_REDIRECT[role as Role];
     if (redirect) return redirect;
   }
-  return "/login";
+  return "/auth/login";
 }
 
 /** Safely parses roles from the user_roles cookie */

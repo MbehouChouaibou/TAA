@@ -1,5 +1,5 @@
-import WorkspacePage from "@/components/workspaces/WorkspacePage";
+import { redirect } from "next/navigation";
 
 export default function ClientWorkspace() {
-  return <WorkspacePage slug="client" />;
+  redirect("/client/overview");
 }

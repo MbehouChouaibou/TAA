@@ -1,36 +1,26 @@
 // src/app/actions/auth/Login/route.ts
 import { NextResponse } from "next/server";
 import type {
-  AuthRole,
   AuthUser,
   BackendLoginResponse,
   LoginFailureResponse,
   LoginSuccessResponse,
 } from "@/types/auth";
-
-const BACKEND_URL = process.env.BACKEND_URL!;
-
-// Role → workspace redirect map (used by the frontend after login)
-const ROLE_REDIRECT: Record<AuthRole, string> = {
-  ADMINISTRATEUR: "/administrateur",
-  AGENT:          "/agent",
-  CLIENT:         "/client",
-  CHAUFFEUR:      "/chauffeur",
-};
-
-const isAuthRole = (value: string): value is AuthRole =>
-  Object.prototype.hasOwnProperty.call(ROLE_REDIRECT, value);
-
-const normalizeRole = (role: string): AuthRole | null => {
-  const cleaned = role.toUpperCase().replace(/^ROLE_/, "");
-  return isAuthRole(cleaned) ? cleaned : null;
-};
+import { applySessionCookies } from "@/lib/actions/auth-cookie";
+import {
+  getAccessToken,
+  getNormalizedRoles,
+  getRefreshToken,
+  getUserEmail,
+  ROLE_REDIRECT,
+} from "@/lib/actions/backend-auth";
+import { env } from "@/lib/env";
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
 
-    const backendRes = await fetch(`${BACKEND_URL}/api/auth/login`, {
+    const backendRes = await fetch(`${env.BACKEND_URL}${env.AUTH_LOGIN_PATH}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -43,21 +33,27 @@ export async function POST(req: Request) {
       );
     }
 
-    // Spring Boot returns: { accessToken, refreshToken, email, roles }
     const data: BackendLoginResponse = await backendRes.json();
+    const accessToken = getAccessToken(data);
+    const refreshToken = getRefreshToken(data);
+    const email = getUserEmail(data);
+    const normalizedRoles = getNormalizedRoles(data);
 
-    // Determine where to redirect after login
-    const normalizedRoles = data.roles
-      .map((role) => normalizeRole(role))
-      .filter((role): role is AuthRole => Boolean(role));
+    if (!accessToken || !refreshToken || !email) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "La reponse d'authentification du serveur est incomplete.",
+        },
+        { status: 502 }
+      );
+    }
 
     const redirectTo =
       normalizedRoles.map((role) => ROLE_REDIRECT[role]).find(Boolean) ||
       "/auth/login";
 
-    const user: AuthUser = { email: data.email, roles: normalizedRoles };
-    const isProd = process.env.NODE_ENV === "production";
-
+    const user: AuthUser = { email, roles: normalizedRoles };
     const payload: LoginSuccessResponse = {
       success: true,
       redirectTo,
@@ -65,31 +61,10 @@ export async function POST(req: Request) {
     };
 
     const response = NextResponse.json(payload);
-
-    // httpOnly — never readable by JS
-    response.cookies.set("access_token", data.accessToken, {
-      httpOnly: true,
-      secure: isProd,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 15, // 15 min
-    });
-
-    response.cookies.set("refresh_token", data.refreshToken, {
-      httpOnly: true,
-      secure: isProd,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 7, // 7 days
-    });
-
-    // Readable by JS — used for client-side role checks
-    response.cookies.set("user_roles", JSON.stringify(normalizedRoles), {
-      httpOnly: false,
-      secure: isProd,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 15,
+    applySessionCookies(response, {
+      accessToken,
+      refreshToken,
+      roles: normalizedRoles,
     });
 
     return response;

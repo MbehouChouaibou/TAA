@@ -1,5 +1,5 @@
 // src/context/loading/loadingBarRef.ts
-import type { LoadingBarContextValue } from "@/types/loading";
+import type { LoadingBarContextValue } from "@/types/ui/loading-bar";
 
 let loadingBarRef: LoadingBarContextValue | null = null;
 

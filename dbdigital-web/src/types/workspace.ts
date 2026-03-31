@@ -4,6 +4,6 @@ export type Workspace = {
   description: string;
 };
 
-export type WorkspacePageProps = {
+export type WorkspaceDashboardContentProps = {
   slug: Workspace["slug"];
 };

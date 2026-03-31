@@ -49,8 +49,6 @@ const engagements = [
 ];
 
 export function EngagementsSection() {
-  const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
-
   return (
     <section className="py-16 md:py-24 bg-linear-to-b from-background to-muted/20">
       <div className="container mx-auto px-4 md:px-6">
@@ -66,8 +64,6 @@ export function EngagementsSection() {
             <div
               key={index}
               className="group relative"
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
             >
               {/* Animated Background Gradient */}
               <div 
@@ -123,7 +119,7 @@ export function EngagementsSection() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-bold text-primary">15+</div>
-              <p className="text-sm text-muted-foreground mt-1">Années d'expérience</p>
+              <p className="text-sm text-muted-foreground mt-1">Années d&apos;expérience</p>
             </div>
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-bold text-primary">500+</div>

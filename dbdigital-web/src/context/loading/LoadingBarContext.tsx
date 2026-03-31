@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import type { LoadingBarContextValue } from "@/types/loading";
+import type { LoadingBarContextValue } from "@/types/ui/loading-bar";
 import { setLoadingBarRef } from "@/context/loading/loadingBarRef";
 
 const LoadingBarContext = React.createContext<
@@ -20,6 +20,7 @@ export const LoadingBarProvider = ({
   const [isActive, setIsActive] = React.useState(false);
 
   const timerRef = React.useRef<NodeJS.Timeout | null>(null);
+  const activeCountRef = React.useRef(0);
 
   const clearTimer = React.useCallback(() => {
     if (timerRef.current) {
@@ -30,6 +31,7 @@ export const LoadingBarProvider = ({
 
   const start = React.useCallback(() => {
     clearTimer();
+    activeCountRef.current += 1;
     setIsActive(true);
     setProgress((prev) => {
       if (prev > 0 && prev < 80) return prev;
@@ -39,14 +41,21 @@ export const LoadingBarProvider = ({
 
   const setProgressValue = React.useCallback((value: number) => {
     clearTimer();
+    activeCountRef.current = Math.max(activeCountRef.current, 1);
     setIsActive(true);
     setProgress(clamp(value));
   }, [clearTimer]);
 
   const finish = React.useCallback(() => {
+    activeCountRef.current = Math.max(0, activeCountRef.current - 1);
+
+    if (activeCountRef.current > 0) {
+      setProgress((prev) => (prev < 92 ? 92 : prev));
+      return;
+    }
+
     clearTimer();
     setProgress(100);
-
     timerRef.current = setTimeout(() => {
       setIsActive(false);
       setProgress(0);

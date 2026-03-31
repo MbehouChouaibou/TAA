@@ -6,3 +6,11 @@ export type User = {
   roles: AuthRole[];
   enabled: boolean;
 };
+
+export type BackendUser = {
+  id: number | string;
+  email: string;
+  enabled: boolean;
+  roles?: string[] | string;
+  role?: string[] | string;
+};

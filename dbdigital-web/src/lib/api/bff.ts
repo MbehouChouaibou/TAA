@@ -3,11 +3,7 @@
 
 import axios, { AxiosError, AxiosInstance } from "axios";
 import { getLoadingBarRef } from "@/context/loading/loadingBarRef";
-
-type ErrorData = {
-  error?: string;
-  message?: string;
-};
+import type { ErrorData } from "@/types/api";
 
 const extractErrorMessage = (data: unknown): string | undefined => {
   if (typeof data === "object" && data !== null) {

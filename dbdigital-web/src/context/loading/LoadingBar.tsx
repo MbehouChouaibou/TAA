@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { useLoadingBar } from "@/context/loading/LoadingBarContext";
-import type { LoadingBarProps } from "@/types/loading";
+import type { LoadingBarProps } from "@/types/ui/loading-bar";
 
 export const LoadingBar = ({ className }: LoadingBarProps) => {
   const { progress, isActive } = useLoadingBar();

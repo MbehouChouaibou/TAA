@@ -50,12 +50,12 @@ const DropdownMenuContent = ({
       align={align}
       sideOffset={sideOffset}
       alignOffset={alignOffset}
-      className="z-50"
+      className="z-[70]"
     >
       <DropdownMenuPrimitive.Popup
         data-slot="dropdown-menu-content"
         className={cn(
-          "min-w-[8rem] rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-md outline-none",
+          "z-[70] min-w-[8rem] rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-md outline-none",
           className
         )}
         {...props}
@@ -66,16 +66,41 @@ const DropdownMenuContent = ({
 
 const DropdownMenuItem = ({
   className,
+  variant = "default",
   ...props
-}: DropdownMenuPrimitive.Item.Props) => (
+}: DropdownMenuPrimitive.Item.Props & {
+  variant?: "default" | "destructive"
+}) => (
   <DropdownMenuPrimitive.Item
     data-slot="dropdown-menu-item"
     className={cn(
       "flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      variant === "destructive" &&
+        "text-destructive data-[highlighted]:bg-destructive/10 data-[highlighted]:text-destructive",
       className
     )}
     {...props}
   />
 )
 
-export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem }
+const DropdownMenuSeparator = ({
+  className,
+  ...props
+}: DropdownMenuPrimitive.Separator.Props) => (
+  <DropdownMenuPrimitive.Separator
+    data-slot="dropdown-menu-separator"
+    className={cn(
+      "-mx-1 my-1 h-px bg-border",
+      className
+    )}
+    {...props}
+  />
+)
+
+export {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+}

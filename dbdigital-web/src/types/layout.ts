@@ -29,6 +29,13 @@ export type WorkspaceAction = {
   icon?: NavigationIconName;
 };
 
+export type WorkspaceNotification = {
+  id: string;
+  label: string;
+  description?: string;
+  href?: string;
+};
+
 export type WorkspaceSidebarItem = {
   id: string;
   label: string;
@@ -44,23 +51,27 @@ export type WorkspaceSidebarGroup = {
   collapsible?: boolean;
 };
 
-export type PageLayoutProps = {
-  children: React.ReactNode;
-  title?: string;
-  description?: string;
-  eyebrow?: string;
-  className?: string;
-};
-
 export type WorkspaceLayoutProps = {
   children: React.ReactNode;
   title: string;
   logoSrc?: string;
   navbarLinks?: WorkspaceNavItem[];
   navbarActions?: WorkspaceAction[];
+  navbarVariant?: "default" | "home";
+  navbarBrandSubtitle?: string;
+  navbarSearchPlaceholder?: string;
+  navbarQuickAction?: WorkspaceAction;
+  navbarNotifications?: WorkspaceNotification[];
+  navbarUserLabel?: string;
+  navbarUserSecondaryLabel?: string;
+  navbarProfileHref?: string;
+  navbarSettingsHref?: string;
+  navbarPublicHref?: string;
   sidebarGroups: WorkspaceSidebarGroup[];
   sidebarFooterItems?: WorkspaceSidebarItem[];
   sidebarTitle?: string;
   sidebarSubtitle?: string;
+  showSidebarHeader?: boolean;
+  showSidebarGroupLabels?: boolean;
   contentClassName?: string;
 };

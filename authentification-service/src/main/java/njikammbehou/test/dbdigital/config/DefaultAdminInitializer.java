@@ -10,6 +10,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
+import java.util.LinkedHashSet;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -24,23 +26,22 @@ public class DefaultAdminInitializer {
 
     @EventListener(ApplicationReadyEvent.class)
     public void createDefaultAdmin(ApplicationReadyEvent event) {
-        if (!adminProperties.isEnabled()) {
+        AdminBootstrapMode mode = adminProperties.resolveBootstrapMode();
+        if (mode == AdminBootstrapMode.DISABLED) {
             return;
         }
 
         String email = adminProperties.getEmail();
         String password = adminProperties.getPassword();
         if (!StringUtils.hasText(email) || !StringUtils.hasText(password)) {
-            log.warn("Default administrator not created because email or password is not configured");
+            log.warn("Administrator bootstrap skipped because email or password is not configured");
             return;
         }
 
-        if (userRepository.findByEmail(email).isPresent()) {
-            log.debug("Administrator '{}' already exists, skipping seeding", email);
-            return;
-        }
+        Set<String> configuredRoles = Optional.ofNullable(adminProperties.getRoles())
+                .orElseGet(LinkedHashSet::new);
 
-        Set<String> normalizedRoles = adminProperties.getRoles().stream()
+        Set<String> normalizedRoles = configuredRoles.stream()
                 .filter(StringUtils::hasText)
                 .map(String::trim)
                 .map(String::toUpperCase)
@@ -51,14 +52,30 @@ public class DefaultAdminInitializer {
             normalizedRoles = Set.of("ROLE_ADMINISTRATEUR");
         }
 
-        User admin = User.builder()
-                .email(email)
-                .password(passwordEncoder.encode(password))
-                .roles(normalizedRoles)
-                .enabled(true)
-                .build();
+        final Set<String> finalRoles = normalizedRoles;
+        Optional<User> existingAdmin = userRepository.findByEmail(email);
+        User admin;
+
+        if (existingAdmin.isPresent()) {
+            if (mode == AdminBootstrapMode.CREATE_IF_MISSING) {
+                log.info("Administrator '{}' already exists, leaving credentials unchanged", email);
+                return;
+            }
+            admin = existingAdmin.get();
+            admin.setPassword(passwordEncoder.encode(password));
+            admin.setRoles(finalRoles);
+            admin.setEnabled(true);
+        } else {
+            admin = User.builder()
+                    .email(email)
+                    .password(passwordEncoder.encode(password))
+                    .roles(finalRoles)
+                    .enabled(true)
+                    .build();
+        }
 
         userRepository.save(admin);
-        log.info("Default administrator '{}' created with roles {}", email, normalizedRoles);
+        log.info("Administrator bootstrap mode '{}' applied for '{}' with roles {}",
+                mode, email, finalRoles);
     }
 }
